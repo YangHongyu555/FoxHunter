@@ -1,0 +1,33 @@
+extends Area2D
+
+@export var slime_speed : float = -100
+
+var is_dead : bool = false
+
+# Called every frame. 'delta' is the elapsed time since the previous frame.
+func _physics_process(delta: float) -> void:
+	if not is_dead:
+		position += Vector2(slime_speed,0) * delta
+		
+	if position.x < -255:
+		queue_free()
+
+
+func _on_body_entered(body: Node2D) -> void:
+	#若玩家物体进入史莱姆区域，则玩家输掉游戏
+	if body is CharacterBody2D and not is_dead:
+		body.game_over()
+
+
+func _on_area_entered(area: Area2D) -> void:
+	#检测撞到史莱姆的是否为子弹
+	if area.is_in_group("bullet"):
+		#播放被消灭动画，消除子弹
+		$AnimatedSprite2D.play("death")
+		is_dead = true
+		area.queue_free()
+		get_tree().current_scene.score += 1
+		$DeathSound.play()
+		#延迟0.6秒后移除史莱姆节点
+		await get_tree().create_timer(0.6).timeout
+		queue_free()
