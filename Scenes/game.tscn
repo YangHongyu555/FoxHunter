@@ -1,0 +1,111 @@
+[gd_scene format=3 uid="uid://bnxbvi8rf2gmg"]
+
+[ext_resource type="Script" uid="uid://cqxpkw0akd10q" path="res://Scripts/GameManager.gd" id="1_3dryh"]
+[ext_resource type="Texture2D" uid="uid://c7whyy1kjuteu" path="res://asset_bundle/AssetBundle/Sprites/ForestBackground.png" id="1_ebmjs"]
+[ext_resource type="PackedScene" uid="uid://d1os6mj3sfvt" path="res://Scenes/player.tscn" id="2_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://c81ei5ibtnc44" path="res://Scenes/slimer.tscn" id="3_wrm1d"]
+[ext_resource type="FontFile" uid="uid://b20qvaw4ob66e" path="res://asset_bundle/AssetBundle/Uranus_Pixel_11Px.ttf" id="5_wowpa"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_qxrlw"]
+distance = -125.0
+
+[node name="Node2D" type="Node2D" unique_id=1399824291 node_paths=PackedStringArray("spawn_timer", "score_label", "game_over_label")]
+position = Vector2(248, 295)
+script = ExtResource("1_3dryh")
+slime_scene = ExtResource("3_wrm1d")
+spawn_timer = NodePath("Timer")
+score_label = NodePath("CanvasLayer/Label")
+game_over_label = NodePath("CanvasLayer/Game_Over Label")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=855425617]
+position = Vector2(9, -1)
+texture = ExtResource("1_ebmjs")
+metadata/_edit_lock_ = true
+
+[node name="Sprite2D2" type="Sprite2D" parent="." unique_id=225217190]
+position = Vector2(249, -1)
+texture = ExtResource("1_ebmjs")
+metadata/_edit_lock_ = true
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=620782585]
+position = Vector2(126, -1)
+zoom = Vector2(2.43, 2.43)
+metadata/_edit_lock_ = true
+
+[node name="Player" parent="Camera2D" unique_id=1194006327 instance=ExtResource("2_qxrlw")]
+position = Vector2(-183, 78)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=366320593]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=440982314]
+position = Vector2(105, 6)
+shape = SubResource("WorldBoundaryShape2D_qxrlw")
+
+[node name="CollisionShape2D4" type="CollisionShape2D" parent="StaticBody2D" unique_id=2120948811]
+position = Vector2(119, 167)
+rotation = 3.1415927
+shape = SubResource("WorldBoundaryShape2D_qxrlw")
+
+[node name="CollisionShape2D2" type="CollisionShape2D" parent="StaticBody2D" unique_id=1288433297]
+position = Vector2(237, 35)
+rotation = -1.5707964
+shape = SubResource("WorldBoundaryShape2D_qxrlw")
+
+[node name="CollisionShape2D3" type="CollisionShape2D" parent="StaticBody2D" unique_id=683499557]
+position = Vector2(16, 35)
+rotation = 1.5707964
+shape = SubResource("WorldBoundaryShape2D_qxrlw")
+
+[node name="Timer" type="Timer" parent="." unique_id=1684251070]
+wait_time = 3.0
+autostart = true
+
+[node name="CanvasLayer" type="CanvasLayer" parent="." unique_id=274903595]
+
+[node name="Label" type="Label" parent="CanvasLayer" unique_id=1223878846]
+offset_right = 349.0
+offset_bottom = 167.0
+theme_override_fonts/font = ExtResource("5_wowpa")
+theme_override_font_sizes/font_size = 48
+text = "Score:0"
+
+[node name="Game_Over Label" type="Label" parent="CanvasLayer" unique_id=436034993]
+visible = false
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -174.5
+offset_top = -83.5
+offset_right = 174.5
+offset_bottom = 83.5
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.38039216, 0, 1)
+theme_override_constants/outline_size = 60
+theme_override_fonts/font = ExtResource("5_wowpa")
+theme_override_font_sizes/font_size = 120
+text = "GAME OVER"
+
+[node name="Game_Over Label2" type="Label" parent="CanvasLayer/Game_Over Label" unique_id=1753608300]
+layout_mode = 1
+anchors_preset = 8
+anchor_left = 0.5
+anchor_top = 0.5
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = -299.0
+offset_top = 28.0
+offset_right = 294.0
+offset_bottom = 118.0
+grow_horizontal = 2
+grow_vertical = 2
+theme_override_colors/font_outline_color = Color(0, 0.38039216, 0, 1)
+theme_override_constants/outline_size = 40
+theme_override_fonts/font = ExtResource("5_wowpa")
+theme_override_font_sizes/font_size = 80
+text = "Create By YHY"
+horizontal_alignment = 1
+
+[connection signal="timeout" from="Timer" to="." method="_spawn_slime"]

@@ -1,0 +1,7 @@
+[gd_scene format=3 uid="uid://cq7c6o0nog0n4"]
+
+[ext_resource type="AudioStream" uid="uid://bychg36x80r5u" path="res://asset_bundle/AssetBundle/Audio/BGM.ogg" id="1_2kasm"]
+
+[node name="BGM" type="AudioStreamPlayer2D" unique_id=1217614646]
+stream = ExtResource("1_2kasm")
+autoplay = true
